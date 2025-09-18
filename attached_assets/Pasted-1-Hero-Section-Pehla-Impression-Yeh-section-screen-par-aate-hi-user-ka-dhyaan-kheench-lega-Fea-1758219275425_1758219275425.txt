@@ -1,0 +1,81 @@
+1. Hero Section (Pehla Impression)
+
+Yeh section screen par aate hi user ka dhyaan kheench lega.
+
+Feature 1: Interactive Real-Time Energy Dashboard (Live Demo)
+
+Description: Ek animated, live dashboard dikhayein jo har second update ho raha ho. Ismein teen mukhya cheezein dikhein:
+
+Energy Generated (Live): Ek suraj ka icon jisse energy ki kirnein nikal rahi hain, aur ek counter jo badh raha hai (e.g., 4.5 kWh).
+
+Energy Consumed (Live): Ek ghar ka icon jo energy le raha hai, aur ek counter (e.g., 1.2 kWh).
+
+Surplus to Sell (Highlighted): Ek bada, chamakta hua counter jo in dono ka difference dikhaye (e.g., 3.3 kWh Available!).
+
+Impact & Uniqueness: User ko padhna nahi padega; woh aapke solution ko live action mein dekhega. Yeh "Show, Don't Tell" ka sabse powerful tareeka hai.
+
+Headline: Ek powerful headline jaise: "Don't Just Generate Power. Monetize Every Ray of Sunshine."
+
+2. The Problem Section ("Wasted Potential")
+
+Yahan aap user ko problem se jodenge.
+
+Feature 2: The Prosumer's Dilemma Infographic
+
+Description: Teen simple icons ke saath ek visual story banayein:
+
+Icon 1 (Cloud over a Solar Panel): Text: "No Visibility - You don't know how much surplus energy you have."
+
+Icon 2 (Rupee Coin with a Crack): Text: "Financial Loss - You're forced to sell it for a low, fixed price."
+
+Icon 3 (A Battery draining): Text: "Wasted Potential - Every unused unit of green energy is a loss for the nation."
+
+Impact & Uniqueness: Yeh ek complex problem ko teen simple, relatable points mein samjha dega. Yeh text ke akele paragraph se 10 guna zyada asardar hai.
+
+3. Key Features Section (The Core of Your Project)
+
+Yahan aap apne project ke hero features ko showcase karenge.
+
+Feature 3: The AI Price Oracle
+
+Description: Ek clean card dikhayein jismein likha ho: "What's Your Energy Worth Right Now?". Iske neeche ek real-time price dikhayein (e.g., ₹7.50/unit). Price ke neeche ek chhota sa text ho "Powered by EnergyNexus AI". Iske saath ek "Sell Now" ka button ho (jo abhi ke liye disabled ho).
+
+Impact & Uniqueness: Yeh aapke AI feature ko ek tangible product bana deta hai. User ko samajh aata hai ki aapka platform unhe best price dilaayega.
+
+Feature 4: The Community Energy Map
+
+Description: Ek sheher ka aakarshak map dikhayein jismein chhotey-chhotey glowing dots hon. Green dots (sellers) aur Blue dots (buyers) ko live dikhayein. Jab koi transaction ho, to ek halki si line ek green dot se blue dot tak jaaye.
+
+Impact & Uniqueness: Yeh P2P marketplace ko zinda kar deta hai. Yeh dikhata hai ki aapka network ek real, live community hai.
+
+Feature 5: The Blockchain Transparency Hub
+
+Description: Ek section banayein jiska title ho "Every Transaction, Verified & Secure." Ismein ek simplified, searchable ledger dikhayein. User ek sample Transaction ID daal kar dekh sake ki kitni energy, kab, aur kiske beech trade hui.
+
+Impact & Uniqueness: Yeh Blockchain ke complex concept ko aam user ke liye aasan bana deta hai. Yeh trust aur security ka sabse bada saboot hai.
+
+4. The Impact Section (Why It Matters)
+
+Yeh section judges ke liye bahut zaroori hai.
+
+Feature 6: The "Impact Counter"
+
+Description: Teen animated counters dikhayein jo live badh rahe hon (simulation):
+
+Total Community Earnings: ₹ 1,50,000+
+
+CO2 Reduced: 5,000+ Kgs
+
+Homes Powered: 200+
+
+Impact & Uniqueness: Yeh aapke project ke fayde ko numbers mein dikhata hai, jo ek bahut powerful prabhav chhodta hai. Yeh dikhata hai ki aapka project sirf ek business nahi, balki ek social movement hai.
+
+Summary Table
+
+Section	Feature Name	Why it's Useful & Impactful	Why it's Unique
+Hero	Interactive Live Dashboard	Instantly shows the core solution in action.	Users interact with a live demo, not static text.
+Problem	The Prosumer's Dilemma Infographic	Simplifies a complex problem visually.	Uses storytelling and icons instead of boring text.
+Features	The AI Price Oracle	Makes the AI's benefit (best price) tangible.	Positions AI as a real-time financial tool for the user.
+Features	Community Energy Map	Visualizes the P2P network as a live community.	Makes the marketplace feel alive and interactive.
+Features	Blockchain Transparency Hub	Builds trust by making transactions verifiable.	Demystifies blockchain and proves security.
+Impact	The Impact Counter	Quantifies the project's success in real numbers.	Connects user actions to a larger national/social impact.
