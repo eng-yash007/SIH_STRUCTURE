@@ -6,6 +6,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
+import { ProblemInfographic } from "@/components/ProblemInfographic";
+import { AIPriceOracle } from "@/components/AIPriceOracle";
+import { CommunityEnergyMap } from "@/components/CommunityEnergyMap";
+import { BlockchainTransparencyHub } from "@/components/BlockchainTransparencyHub";
+import { ImpactCounter } from "@/components/ImpactCounter";
+import { UrjaAdvisor } from "@/components/UrjaAdvisor";
+import { EnergyForecast } from "@/components/EnergyForecast";
 import Dashboard from "@/pages/Dashboard";
 import NotFound from "@/pages/not-found";
 
@@ -23,12 +30,19 @@ function Home() {
   return (
     <>
       <HeroSection />
+      <ProblemInfographic />
+      <AIPriceOracle />
+      <CommunityEnergyMap />
+      <BlockchainTransparencyHub />
+      <ImpactCounter />
+      <UrjaAdvisor />
+      <EnergyForecast />
       <div className="bg-muted/30">
         <div className="container mx-auto px-4 py-16">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Experience the Future of Energy Trading</h2>
+            <h2 className="text-3xl font-bold mb-4">Experience the Complete Platform</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              See how EnergyNexus transforms solar surplus into profit with our live dashboard demonstration.
+              Interact with the full EnergyNexus dashboard to see all features in action.
             </p>
           </div>
           <Dashboard />
