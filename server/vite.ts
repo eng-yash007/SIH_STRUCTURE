@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
@@ -23,7 +24,6 @@ export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
     middlewareMode: true,
     hmr: { server },
-    allowedHosts: true as const,
   };
 
   const vite = await createViteServer({
@@ -46,7 +46,7 @@ export async function setupVite(app: Express, server: Server) {
 
     try {
       const clientTemplate = path.resolve(
-        import.meta.dirname,
+        path.dirname(fileURLToPath(import.meta.url)),
         "..",
         "client",
         "index.html",
@@ -68,7 +68,10 @@ export async function setupVite(app: Express, server: Server) {
 }
 
 export function serveStatic(app: Express) {
-  const distPath = path.resolve(import.meta.dirname, "public");
+  const distPath = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "public",
+  );
 
   if (!fs.existsSync(distPath)) {
     throw new Error(

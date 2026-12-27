@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f6f3;
+  color: #103e38;
+  font:
+    16px/1.45 "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+header,
+main,
+footer {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header,
+header strong,
+button,
+.heading,
+nav,
+.meters,
+.fields,
+.wallets,
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid #d5e1da;
+}
+header strong {
+  font-size: 23px;
+  letter-spacing: -1px;
+  margin-right: auto;
+}
+i {
+  background: #064d42;
+  color: #ffe388;
+  padding: 9px;
+  border-radius: 13px;
+  display: flex;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 11px;
+}
+button {
+  padding: 12px 16px;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  background: transparent;
+}
+button:hover {
+  background: #daeae4;
+}
+button:disabled {
+  opacity: 0.65;
+}
+button svg,
+.meters svg,
+.wallets svg {
+  width: 18px;
+  vertical-align: middle;
+}
+small {
+  background: #e0eee6;
+  padding: 6px 13px;
+  border-radius: 25px;
+  font-weight: 600;
+  display: inline-block;
+}
+main {
+  margin-top: 34px;
+}
+.welcome,
+.grid {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 20px;
+}
+section,
+.welcome form {
+  background: white;
+  padding: 30px;
+  border: 1px solid #dbe5df;
+  border-radius: 23px;
+}
+.photo {
+  background:
+    linear-gradient(100deg, #022f30eb, #053c3d44),
+    linear-gradient(0deg, #052d30bb, transparent),
+    url("../../attached_assets/generated_images/Solar_panels_on_rooftop_d3279faf.png")
+      center/cover;
+  color: white;
+  border: none;
+}
+.photo small {
+  background: #143e3ebd;
+  color: #ffe399;
+}
+.welcome .photo,
+.welcome form {
+  padding: clamp(26px, 4vw, 56px);
+}
+.welcome .photo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  margin: 12px 0;
+}
+h1 {
+  font-size: clamp(38px, 5vw, 70px);
+  margin-top: 36px;
+}
+h2 {
+  font-size: clamp(30px, 3vw, 40px);
+}
+h3 {
+  font-size: 28px;
+}
+p,
+footer,
+aside {
+  font-size: 15px;
+  color: #506963;
+}
+.photo p,
+.photo aside {
+  color: #f4fffb;
+}
+.photo p {
+  font-size: 19px;
+  max-width: 410px;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-top: 18px;
+  flex: 1;
+}
+input {
+  display: block;
+  background: #f7faf8;
+  padding: 13px;
+  width: 100%;
+  border: 1px solid #cedbd5;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.primary,
+nav button[aria-pressed="true"] {
+  background: #006557;
+  color: white;
+}
+.primary {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+}
+.primary:hover {
+  background: #00493e;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+nav {
+  background: #e1eae4;
+  border-radius: 14px;
+  padding: 5px;
+  gap: 2px;
+}
+b {
+  color: #007565;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+}
+.meters,
+.wallets {
+  justify-content: space-between;
+}
+.meters {
+  margin: 48px 0 16px;
+}
+.meters svg {
+  color: #ffda76;
+}
+.meters strong,
+.wallets strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -1px;
+}
+.bar {
+  display: flex;
+  background: #85e7bf;
+  border-radius: 10px;
+  height: 10px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.bar div:first-child {
+  background: #ffdb77;
+}
+.bar div + div {
+  background: #65adff;
+}
+.wallets {
+  background: #e0f1e8;
+}
+.history {
+  max-height: 208px;
+  overflow: auto;
+}
+article {
+  padding-top: 10px;
+}
+footer {
+  text-align: center;
+  padding: 26px 0;
+  font-size: 14px;
+}
+[role="alert"] {
+  color: #b32919;
+}
+@media (max-width: 800px) {
+  .welcome,
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .heading {
+    display: block;
+  }
+  nav button {
+    flex: 1;
+  }
+  header {
+    gap: 4px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  header strong {
+    font-size: 19px;
+  }
+  header button {
+    padding: 8px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  header small {
+    display: none;
+  }
+  main {
+    margin-top: 16px;
+  }
+  section {
+    padding: 20px;
+  }
+  .wallets,
+  .meters {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .meters {
+    margin-top: 26px;
+  }
+  .meters svg,
+  .wallets div svg {
+    display: none;
+  }
+  h3 {
+    font-size: 24px;
+  }
+  .welcome .photo p {
+    font-size: 16px;
+  }
+  h1 {
+    margin: 16px 0 0;
+  }
+}
