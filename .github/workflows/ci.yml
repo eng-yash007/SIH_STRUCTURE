@@ -1,17 +1,24 @@
-name: Demo checks
+name: EnergyNexus checks
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [frontend, backend]
+    defaults:
+      run:
+        working-directory: energy-nexus/${{ matrix.service }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: energy-nexus/${{ matrix.service }}/package-lock.json
       - run: npm ci
-      - run: npm run check
-      - run: npm test
       - run: npm run build
+      - if: matrix.service == 'backend'
+        run: node --import tsx --test demo.test.mjs wallet.test.ts

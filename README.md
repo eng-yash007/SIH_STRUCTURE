@@ -1,67 +1,71 @@
-# EnergyNexus | Neighbourhood solar exchange
+# EnergyNexus | A neighbourhood solar exchange
 
-What if a household could see its spare rooftop solar generation, choose a price and show a neighbour exactly what they paid for?
+A rooftop can produce more electricity than the household uses during the day. What if the owner could see that surplus, compare a local offer with a grid export price, and track the value of a trade in a passbook?
 
-EnergyNexus is a working **peer-to-peer trading simulation**. A single presenter controls two fictional households in Jaipur. The demo records energy credits and moves virtual tokens between wallets. It does not route electricity, issue cryptocurrency or process money.
+[20-second video](energy-nexus/docs/demo/EnergyNexus.mp4) · [Phone layout](energy-nexus/docs/demo/dashboard360.jpg) · [LinkedIn draft](energy-nexus/docs/linkedin.md)
 
-[Watch the 28-second walkthrough](docs/EnergyNexus.mp4) · [LinkedIn draft](docs/linkedin.md)
+![Sample solar household dashboard](energy-nexus/docs/demo/dashboard1440.jpg)
 
-![Asha receives 20 tokens for 4 kWh of solar credits. Kabir has 30 tokens left.](docs/trade.png)
+## Present the concept
+
+Open **Explore Concept Demo** or visit `/demo`. Each new demo login resets the sample wallet. You can also use **Fill demo credentials** on the login page with `demo@energynexus.in` and `energynexus123`. No API key, personal information or payment details required.
+
+1. Look at Aarav’s meter. Generation of 24.5 kWh minus 6.3 kWh of household use leaves 18.2 kWh for sale.
+2. Select **Sell surplus**, select 5 kWh and keep Energy Marketplace at 4.25 ENX/kWh. Confirm with **Sell Energy**. The example matches a buyer immediately.
+3. Open **View Wallet**. The 21.25 ENX gross sale has two simulated 5% deductions of 1.06 each. The receipt credits 19.13 ENX.
+4. Choose **Buy solar** and enter 2 kWh from Rajesh Solar Farm. Confirm the purchase. The 8.50 ENX purchase includes an additional 0.17 fee and 1.53 simulated tax.
+5. Open the wallet again and refresh. Both receipts remain. Search a receipt ID in the ledger or use **Reset demo wallet** to start over.
+
+| Event | Unsold rooftop generation | Wallet |
+| --- | ---: | ---: |
+| Start | 18.2 kWh | 1,000.00 ENX |
+| Sale | 13.2 kWh | 1,019.13 ENX |
+| Purchase | 13.2 kWh | 1,008.93 ENX |
+
+Purchased credits are for consumption. They do not replenish rooftop generation. Try selling 14 kWh after the first sale, or buying 500 kWh, to see the limits. Enter amounts in 0.1 kWh steps. Fees, prices, tax rates and environmental estimates are illustrative.
+
+![Wallet with net receipts](energy-nexus/docs/demo/wallet1440.jpg)
 
 ## Run locally
 
-Use Node.js 22 and npm. No database, API keys or external accounts are required.
+From the repository root, use Node.js 22 and npm. The React + TypeScript frontend uses Vite, Tailwind and Framer Motion.
 
 ```sh
-git clone https://github.com/eng-yash007/SIH_STRUCTURE.git
-cd SIH_STRUCTURE
+cd energy-nexus/frontend
 npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:3000 and click **Log in to demo**. The public credentials are prefilled with `demo@energynexus.in` and `solar12`. Use only these sample credentials.
+Open http://localhost:3000. For a static demo run `npm run build` and serve `dist` with a fallback to index.html for client routes. The project includes a Vercel rewrite in the frontend folder.
 
-## Present one trade
+### What runs where
 
-1. **Asha, seller** — The sample meter shows 18 kWh generated and 6 kWh consumed during a three-hour window. The difference gives her 12 kWh to offer.
-2. **Publish offer** — Keep the suggested 4 kWh at 5 tokens per kWh. Listing reserves 4 kWh. Both wallets stay unchanged.
-3. **Continue as Kabir** — Review the offer against his 50-token balance. Confirm the purchase, or reduce the quantity to demonstrate a partial fill.
-4. **Check both wallets** — A full purchase transfers 20 tokens to Asha. Kabir retains 30 and receives 4 solar credits. Asha has 8 kWh left. The passbook shows a receipt ID, timestamp, quantity, rate and total.
-5. **Try a second scenario** — Reset, list 12 kWh at 5 tokens each and attempt to buy all 12. A 60-token order exceeds Kabir’s balance. Buy 2 instead, then switch to Asha and cancel the remaining 10. The completed purchase stays in the passbook.
+- **Presentation mode** uses a browser-local ledger in `frontend/src/services/demoTransactionService.ts`. The wallet and meter derive from receipts in localStorage. Different browsers have independent balances. A new demo login clears that browser's sample history. Use a single tab for presentations.
+- **Analytics** use illustrative data, including a seven-day sample meter CSV. The chart series, forecast, calculator, price suggestions and regional estimates are examples. They do not represent measured deployment results.
+- **Optional API** uses Express, Zod and in-memory accounts. It supports signup, login, sample meter readings, wallet balance, orders and simulated market endpoints. The API is a separate prototype with gross prices in paise. Browser demo trades use net ENX and are not synced to the API. Server restart clears API data. No database is required.
 
-## How it works
-
-- React and Vite render the login, sample meter, role switch, offer form, wallets and passbook in [App.tsx](client/src/App.tsx).
-- Express owns the market state. [The API](server/routes.ts) validates JSON with Zod and calculates settlement on the server. [Shared types](shared/market.ts) define inventory, offers and receipts.
-- One open offer per session. Quantities use whole kWh and rates use 1–10 tokens/kWh. A trade conserves 50 tokens and 12 kWh of surplus across both homes. The server checks the current version before each market change. A stale submission returns HTTP 409 with the latest snapshot.
-- Each login creates an isolated one-hour in-memory session using an HTTP-only cookie. Refresh preserves it. Reset restores initial balances. Logout, expiry or server restart ends access. The public login is for demonstration only. Roles share a session.
-
-### API
-
-Send JSON to `/api/demo` and retain the session cookie. Successful market responses include a new version. Use that version on the next change.
-
-| Method | Body or action | Result |
-| --- | --- | --- |
-| POST | `{"action":"login","email":"demo@energynexus.in","password":"solar12"}` | New market |
-| GET | No body | Current snapshot |
-| POST | `{"action":"list","version":0,"units":4,"rate":5}` | Open offer |
-| POST | `{"action":"buy","version":1,"units":4}` | Settle and issue receipt |
-| POST | `cancel` or `reset` as action with current version | Release remaining offer or restore demo |
-| POST | `{"action":"logout"}` | Clear session |
-
-### Verification and hosting
+From a second terminal at the repository root, run the optional API with the following commands.
 
 ```sh
-npm run check
-npm test
-npm run build
-npm start
+cd energy-nexus/backend
+npm ci
+npm run dev
 ```
 
-GitHub Actions runs installation, type checking, API tests and the production build on pushes and pull requests. The production server serves both the UI and API. Keep dev dependencies installed for the existing Vite server imports. Use a single Node process with PORT set by your host and HOST=0.0.0.0 for a container. Static hosting alone cannot run this API.
+Health check at http://localhost:4000/health. The frontend defaults to this server. Set VITE_API_BASE_URL to change the address. Use dummy data only. The signup verification code is simulated.
 
-## What remains a proposal
+| Endpoint | Purpose |
+| --- | --- |
+| POST /api/auth/demo | Get a bearer token for the shared API demo user |
+| GET /api/energy/current-data | View meter and remaining surplus |
+| POST /api/market/sell or /api/market/buy | Submit e.g. `{"energyKWh":5,"pricePaise":425}` |
+| GET /api/market/orders | Read receipts for the authenticated user |
+| GET /api/wallet/balance | Check wallet in paise |
 
-The original [concept notes](attached_assets/) and earlier dashboard components remain in the repository. The active demo focuses on settlement. The sample meter, households and prices are illustrative. The receipt is a server record without blockchain verification. There is no live AI pricing, grid integration or measured carbon impact.
+### Checks
 
-A pilot would need independent accounts, verified interval meter data, utility coordination, persistent transactional storage and reconciliation against delivered energy. Forecasting and suggested prices could then be tested against real data. Any real settlement would need a separate review of local rules and payment arrangements.
+GitHub Actions runs `npm ci` and `npm run build` in each service. After installing both and building the backend, run `node --import tsx --test demo.test.mjs wallet.test.ts` from the backend directory. These tests cover authorization, settlement, rejected trades, inventory and reset.
+
+### Prototype boundaries
+
+ENX represents ₹1 only for the example. No money, cryptocurrency, carbon credits or electricity changes hands. The ledger reference is simulated. A pilot would require independent counterparties, verified interval meters, utility reconciliation, persistent transactions and user protections. Live AI pricing and on-chain settlement remain proposed extensions.
